@@ -1,0 +1,157 @@
+/* Shared by the portfolio's invitation and the project brief. */
+@font-face {
+  font-family: EgaDisplay;
+  src: url("assets/collab/anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: EgaSans;
+  src: url("assets/collab/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+.blueprint {
+  font-family: EgaSans, system-ui, sans-serif;
+  color: white;
+  background-color: #003db5;
+  background-image:
+    linear-gradient(#93ddff1a 1px, transparent 1px),
+    linear-gradient(90deg, #93ddff1a 1px, transparent 1px),
+    linear-gradient(#9ed8ff0b 1px, transparent 1px),
+    linear-gradient(90deg, #9ed8ff0b 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, #1152d9 0%, #0036a4 68%, #082f8f 100%);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px, cover;
+  background-position: center top;
+}
+.collab-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.freelance {
+  position: relative;
+  overflow: hidden;
+  padding: 0 4vw;
+  isolation: isolate;
+}
+.freelance:focus { outline: 1px solid #ffffff55; outline-offset: -1px; }
+.freelance::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, #ffffff85 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, #ffffff66 0 1px, transparent 1px 6px) top / 100% 6px no-repeat;
+}
+.invitation {
+  position: relative;
+  max-width: 1450px;
+  margin: auto;
+  padding: clamp(4rem, 6vw, 6.5rem) 0 clamp(3rem, 4.2vw, 5rem);
+  text-align: center;
+}
+.invitation h2 {
+  margin: 0;
+  font: 400 min(7.3vw, 116px)/1.12 EgaDisplay, Impact, sans-serif;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.invite-eye {
+  display: inline-block;
+  width: .93em;
+  height: .94em;
+  position: relative;
+  vertical-align: -.04em;
+  margin: 0 .015em;
+}
+.invite-eye img {
+  position: absolute;
+  width: 172%;
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.invite-hand {
+  position: absolute;
+  z-index: -1;
+  width: 21%;
+  top: 48%;
+  pointer-events: none;
+}
+.invite-hand.left { left: -3%; transform: translateY(-50%) rotate(55deg); }
+.invite-hand.right { right: -3%; transform: translateY(-50%) rotate(-55deg); }
+.invitation p {
+  margin: 1.2rem auto 1.65rem;
+  font-size: clamp(.95rem, 1.16vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.freelance a { display: inline-flex; align-items: center; text-decoration: none; }
+.freelance a:focus-visible { outline: 3px solid #ffdf63; outline-offset: 5px; }
+.project-cta {
+  gap: 1.25rem;
+  padding: .55rem .55rem .55rem 1.55rem;
+  background: white;
+  color: #0539ac;
+  font-size: 1.06rem;
+  font-weight: 800;
+  border-radius: 99px;
+  box-shadow: 0 5px 0 #092875, 0 10px 22px #00184c40;
+  transition: transform .2s, box-shadow .2s;
+}
+.project-cta .collab-icon {
+  width: 2.55rem;
+  height: 2.55rem;
+  padding: .42rem;
+  border-radius: 50%;
+  background: #124de0;
+  color: white;
+  transition: transform .2s;
+}
+.project-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #092875, 0 15px 22px #00184c40; }
+.project-cta:hover .collab-icon { transform: rotate(45deg); }
+.project-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #092875; }
+.footer-credits {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  max-width: 1450px;
+  margin: auto;
+  padding: 1.5rem 0 max(1.5rem, var(--dock-bottom));
+  min-height: calc(1rem + var(--dock-clearance));
+  border-top: 1px solid #ffffff57;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.footer-credits small { margin-right: auto; font-size: inherit; }
+.footer-credits a { gap: .2rem; min-height: 2.5rem; color: inherit; }
+.footer-credits a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 767px) {
+  .invitation { padding: 3.3rem 0 2.4rem; }
+  .invitation h2 { font-size: min(14.5vw, 5rem); line-height: 1.1; }
+  .invitation h2 > span:last-child { display: block; }
+  .invite-hand { width: 30%; top: 34%; }
+  .invite-hand.left { left: -9%; }
+  .invite-hand.right { right: -9%; }
+  .invitation p { max-width: 30ch; margin: 1rem auto 1.35rem; font-size: .91rem; }
+  .project-cta { font-size: 1rem; }
+  .footer-credits { gap: 1rem; font-size: .8rem; padding: .85rem 0 var(--dock-clearance); }
+}
+@media (max-width: 410px) {
+  .footer-credits { flex-wrap: wrap; justify-content: center; gap: .15rem 1rem; }
+  .footer-credits small { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-cta, .project-cta .collab-icon { transition: none; }
+}

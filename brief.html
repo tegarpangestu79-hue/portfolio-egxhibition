@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project brief — Muhamad Tegar Pangestu</title>
+  <meta name="description" content="Share your project details with Ega for a design, illustration or animation quote.">
+  <meta name="theme-color" content="#003db5">
+  <link rel="icon" href="assets/layers/l038.webp" type="image/webp">
+  <link rel="stylesheet" href="collab.css">
+  <link rel="stylesheet" href="brief.css">
+  <script defer src="brief.js"></script>
+</head>
+<body class="blueprint">
+  <main class="brief-shell">
+    <a class="return" href="./#freelance"><svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#arrow-left"></use></svg> Back to portfolio</a>
+    <noscript>
+      <p>Enable JavaScript to build your brief, or <a href="mailto:Tegarpangestu79@gmail.com">email me your project details</a>.</p>
+    </noscript>
+    <div class="workspace" hidden>
+      <header class="guide">
+        <h1>Project brief</h1>
+        <p>Tell me what you have in mind. I’ll get back to you on WhatsApp to discuss pricing and timing.</p>
+        <nav class="steps" aria-label="Brief progress">
+          <button type="button" data-step="0" aria-current="step">
+            <span>1</span>Services
+          </button>
+          <button type="button" data-step="1" disabled>
+            <span>2</span>Project details
+          </button>
+          <button type="button" data-step="2" disabled>
+            <span>3</span>Timing & contact
+          </button>
+          <button type="button" data-step="3" disabled>
+            <span>4</span>Review & send
+          </button>
+        </nav>
+      </header>
+
+      <form id="project-brief" class="sheet" novalidate>
+        <div class="status">
+          <span id="counter" aria-live="polite">Step 1 of 4</span>
+          <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <section aria-labelledby="services-title">
+          <h2 id="services-title" tabindex="-1">What are we making?</h2>
+          <p class="hint" id="service-hint">Pick as many services as you need.</p>
+          <div class="services" role="group" aria-labelledby="services-title" aria-describedby="service-hint services-error">
+            <label class="service">
+              <input type="checkbox" name="services" value="Brand identity">
+              Brand identity
+            </label>
+            <label class="service">
+              <input type="checkbox" name="services" value="Social media">
+              Social media
+            </label>
+            <label class="service">
+              <input type="checkbox" name="services" value="Event visuals">
+              Event visuals
+            </label>
+            <label class="service">
+              <input type="checkbox" name="services" value="Illustration">
+              Illustration
+            </label>
+            <label class="service">
+              <input type="checkbox" name="services" value="Mascot design">
+              Mascot design
+            </label>
+            <label class="service">
+              <input type="checkbox" name="services" value="Animation">
+              Animation
+            </label>
+            <label class="service other">
+              <input type="checkbox" name="services" value="Other / looking for guidance">
+              Something else or not sure yet
+            </label>
+          </div>
+          <p id="services-error" class="error" role="alert"></p>
+        </section>
+
+        <section aria-labelledby="details-title" hidden>
+          <h2 id="details-title" tabindex="-1">Tell me about your idea</h2>
+          <p class="hint">A few sentences are enough. Rough ideas are welcome.</p>
+          <div class="fields">
+            <label>Brand or project name <span>(optional)</span>
+              <input name="brand" autocomplete="organization" maxlength="90" placeholder="Your business, product or event">
+            </label>
+            <label>What’s the goal, and who is it for?
+              <textarea name="goal" maxlength="500" rows="3" required aria-describedby="goal-error" placeholder="We’re opening a bakery and want to attract students who live nearby."></textarea>
+              <span id="goal-error" class="error" role="alert"></span>
+            </label>
+            <label>What would you like me to create?
+              <span class="help">Include quantities, formats and where you’ll use the work.</span>
+              <textarea name="scope" maxlength="500" rows="3" required aria-describedby="scope-error" placeholder="A new logo for our storefront, cake boxes and Instagram profile."></textarea>
+              <span id="scope-error" class="error" role="alert"></span>
+            </label>
+            <label>Reference link <span>(optional)</span>
+              <input name="reference" type="url" maxlength="350" aria-describedby="reference-error" placeholder="https://pinterest.com/…">
+              <span id="reference-error" class="error" role="alert"></span>
+            </label>
+          </div>
+        </section>
+
+        <section aria-labelledby="contact-title" hidden>
+          <h2 id="contact-title" tabindex="-1">Let’s plan the project</h2>
+          <p class="hint">Only your name is required. We can work out the rest together.</p>
+          <div class="fields">
+            <div class="pair">
+              <label>Your name
+                <input name="client" autocomplete="name" maxlength="80" required aria-describedby="client-error" placeholder="First and last name">
+                <span id="client-error" class="error" role="alert"></span>
+              </label>
+              <label>Email <span>(optional)</span>
+                <input name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="email-error" placeholder="you@company.com">
+                <span id="email-error" class="error" role="alert"></span>
+              </label>
+            </div>
+            <div class="pair">
+              <label>Deadline <span>(optional)</span>
+                <input type="date" name="deadline" aria-describedby="deadline-error">
+                <span id="deadline-error" class="error" role="alert"></span>
+              </label>
+              <label>Budget <span>(optional)</span>
+                <input name="budget" maxlength="80" placeholder="e.g. IDR 3–5 million">
+                <span class="help">Include your currency and a rough range.</span>
+              </label>
+            </div>
+            <label>Anything else? <span>(optional)</span>
+              <textarea name="notes" maxlength="350" rows="3" placeholder="Style preferences, colors, must-haves or any questions for me."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section aria-labelledby="review-title" hidden>
+          <h2 id="review-title" tabindex="-1">Review your brief</h2>
+          <p class="hint">Check the details below. You can still edit each section.</p>
+          <div id="summary"></div>
+          <p class="delivery"><svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#brand-whatsapp"></use></svg><span>WhatsApp will open with your message ready for Ega. Tap <strong>Send</strong> there to share it.</span></p>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="back" hidden><svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#arrow-left"></use></svg> Back</button>
+          <button type="submit" class="primary next"><span>Continue</span> <svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#arrow-right"></use></svg></button>
+          <a class="primary send" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp <svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#arrow-up-right"></use></svg></a>
+        </div>
+        <div class="alternatives" hidden>
+          <button type="button" class="copy"><svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#copy"></use></svg> Copy brief</button>
+          <a class="email"><svg class="collab-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/collab/icons.svg#mail"></use></svg> Send by email</a>
+          <span role="status" id="copy-result"></span>
+          <textarea readonly aria-label="Brief to copy" hidden></textarea>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
